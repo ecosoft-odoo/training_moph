@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_sale_analysis_report_tree" model="ir.ui.view">
+        <field name="name">view.sale.analysis.report.tree</field>
+        <field name="model">sale.analysis.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="product_uom_qty" sum="Total Qty"/>
+                <field name="price_unit"/>
+                <field name="price_subtotal" sum="Total Subtotal"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_analysis_report_search" model="ir.ui.view">
+        <field name="name">view.sale.analysis.report.search</field>
+        <field name="model">sale.analysis.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <group expand="1" string="Group By">
+                    <filter string="Product" name="product" context="{'group_by':'product_id'}"/>
+                    <filter string="Partner" name="partner" context="{'group_by':'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_order_report_sale_analysis" model="ir.actions.act_window">
+        <field name="name">Sale Analysis</field>
+        <field name="res_model">sale.analysis.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_reporting_sale_analysis"
+                name="Sale Analysis"
+                action="action_order_report_sale_analysis"
+                parent="sale.menu_sale_report"
+                sequence="50"/>
+</odoo>

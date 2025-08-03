@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="quotation_template">
+        <div class="page">
+            <!-- Header -->
+            <div class="header quotation">
+                <!-- Company Info -->
+                <div class="row company-info">
+                    <t t-set="company" t-value="doc.company_id"/>
+                    <div class="col-2">
+                        <img
+                            class="logo"
+                            t-if="company.logo"
+                            t-att-src="image_data_uri(company.logo)"
+                        />
+                    </div>
+                    <div class="col-6">
+                        <div>
+                            <strong t-esc="company.name"/>
+                        </div>
+                        <div>
+                            <span t-esc="company.street"/>
+                        </div>
+                        <div>
+                            <span t-esc="company.street2"/>
+                            <span t-esc="company.city"/>
+                            <span t-esc="company.state_id.name"/>
+                            <span t-esc="company.zip"/>
+                        </div>
+                        <div>
+                            โทรศัพท์:
+                            <span t-esc="company.phone or '-'"/>
+                        </div>
+                        <div>
+                            เลขประจำตัวผู้เสียภาษี:
+                            <span t-esc="company.vat or '-'"/>
+                        </div>
+                    </div>
+                    <div class="col-4 title">
+                        <div class="text-center">
+                            <h1>
+                                <strong>ใบเสนอราคา</strong>
+                            </h1>
+                            <h2>
+                                <strong>(Quotation)</strong>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+                <!-- Page Number -->
+                <div class="row">
+                    <div class="col-12 text-end">
+                        <small>
+                            หน้าที่ <span class="page"/> / <span class="topage"/>
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <!-- Article -->
+            <div class="article quotation">
+                <!-- QT Info -->
+                <div class="row qt-info">
+                    <div class="col-7">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="text-center" colspan="2">
+                                        <strong>รายละเอียดลูกค้า</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="partner" t-value="doc.partner_id" />
+                                <tr>
+                                    <td style="width: 40%;border-left: 1px solid black;">
+                                        ชื่อ (Name) :
+                                    </td>
+                                    <td style="width: 60%;border-right: 1px solid black;">
+                                        <span t-esc="partner.display_name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border-left: 1px solid black;">
+                                        ที่อยู่ (Address) :
+                                    </td>
+                                    <td style="border-right: 1px solid black;">
+                                        <span t-esc="partner.street" />
+                                        <span t-esc="partner.street2" />
+                                        <span t-esc="partner.city" />
+                                        <span t-esc="partner.state_id.name" />
+                                        <span t-esc="partner.zip" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border-left: 1px solid black;">
+                                        โทรศัพท์ (Tel.) :
+                                    </td>
+                                    <td style="border-right: 1px solid black;">
+                                        <span t-esc="partner.phone or '-'" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border-left: 1px solid black;border-bottom: 1px solid black;">
+                                        เลขประจำตัวผู้เสียภาษี :
+                                    </td>
+                                    <td style="border-right: 1px solid black;border-bottom: 1px solid black;">
+                                        <span t-esc="partner.vat or '-'" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-1"></div>
+                    <div class="col-4">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="text-end" style="width: 30%;border-top: 1px solid black;border-left: 1px solid black;">
+                                        วันที่ :
+                                    </td>
+                                    <td style="width: 70%;border-top: 1px solid black;border-right: 1px solid black;">
+                                        <span t-field="doc.date_order" t-options='{"widget": "date"}' />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-end" style="border-left: 1px solid black;">
+                                        เลขที่ :
+                                    </td>
+                                    <td style="border-right: 1px solid black;">
+                                        <span t-field="doc.name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-end" style="border-left: 1px solid black;">
+                                        อีเมล :
+                                    </td>
+                                    <td style="border-right: 1px solid black;">
+                                        <span t-esc="company.email or '-'" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-end" style="border-left: 1px solid black;border-bottom: 1px solid black;">
+                                        โทรศัพท์ :
+                                    </td>
+                                    <td style="border-right: 1px solid black;border-bottom: 1px solid black;">
+                                        <span t-esc="company.phone or '-'" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- QT Lines -->
+                <div class="row qt-line">
+                    <div class="col-12">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="width: 5%;">
+                                        <strong>ลำดับ</strong>
+                                    </th>
+                                    <th class="text-center" style="width: 45%;">
+                                        <strong>รายละเอียด</strong>
+                                    </th>
+                                    <th class="text-center" style="width: 10%;">
+                                        <strong>จำนวน</strong>
+                                    </th>
+                                    <th class="text-center" style="width: 20%;">
+                                        <strong>ราคาต่อหน่วย (บาท)</strong>
+                                    </th>
+                                    <th class="text-center" style="width: 20%;">
+                                        <strong>จำนวนเงิน (บาท)</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="num" t-value="0"/>
+                                <t t-set="price_subtotal" t-value="0.0"/>
+                                <t t-foreach="doc.order_line" t-as="line">
+                                    <tr>
+                                        <t t-if="not line.display_type">
+                                            <t t-set="num" t-value="num+1"/>
+                                            <td class="text-center">
+                                                <span t-esc="num"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="line.name"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-esc="'{:,.2f}'.format(line.product_uom_qty)"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-esc="'{:,.2f}'.format(line.price_unit)"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                                <t t-set="price_subtotal" t-value="price_subtotal + line.price_subtotal"/>
+                                            </td>
+                                        </t>
+                                        <t t-if="line.display_type == 'line_section'">
+                                            <td colspan="5">
+                                                <strong><span t-field="line.name"/></strong>
+                                            </td>
+                                            <t t-set="num" t-value="0" />
+                                        </t>
+                                        <t t-if="line.display_type == 'line_note'">
+                                            <td name="td_section_line" colspan="5">
+                                                <i><span t-field="line.name"/></i>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Total -->
+                <div class="row qt-total">
+                    <div class="col-12">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <th class="text-center" style="width: 57%;">
+                                        <strong>ข้อกำหนดและเงื่อนไข</strong>
+                                    </th>
+                                    <td style="width: 6%;"/>
+                                    <td style="width: 17%;border: 1px solid black;">
+                                        จำนวนเงิน
+                                    </td>
+                                    <td class="text-end" style="width: 20%;border: 1px solid black;">
+                                        <span t-esc="'{:,.2f}'.format(price_subtotal)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border-left: 1px solid black;border-right: 1px solid black;">
+                                        1. ท่านจะได้รับใบแจ้งหนี้เมื่อท่านได้ลงนามในใบเสนอราคานี้แล้ว
+                                    </td>
+                                    <td/>
+                                    <td style="border: 1px solid black;">
+                                        ภาษีมูลค่าเพิ่ม 7%
+                                    </td>
+                                    <td class="text-end" style="border: 1px solid black;">
+                                        <span t-esc="'{:,.2f}'.format(doc.amount_tax)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border-left: 1px solid black;border-right: 1px solid black;">
+                                        2. กำหนดยืนราคา ถึงวันที่ <span t-field="doc.validity_date" t-options='{"widget": "date"}' />
+                                    </td>
+                                    <td/>
+                                    <td style="border: 1px solid black;">
+                                        <strong>จำนวนเงินรวม</strong>
+                                    </td>
+                                    <td class="text-end" style="border: 1px solid black;">
+                                        <strong t-esc="'{:,.2f}'.format(doc.amount_total)" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border-left: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;">
+                                        3. โปรดลงนามเพื่อยืนยันการสั่งจ้าง
+                                    </td>
+                                    <td colspan="3"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:20px; page-break-inside: avoid;">
+                    <div class="col-8"/>
+                    <div class="col-4 comfirm-RFQ">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><strong>ยืนยันการสั่งจ้าง</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><br/>ลงนาม.........................................</td>
+                                </tr>
+                                <tr style="text-align: center;">
+                                    <td>( ............................................... )</td>
+                                </tr>
+                                <tr>
+                                    <td>ตำแหน่ง .........................................</td>
+                                </tr>
+                                <tr>
+                                    <td>วันที่ ................................................</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid black;">
+                                    <td>ประทับตราบริษัท (ถ้ามี)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="footer quotation">
+                <!-- Signature -->
+                <br/><br/>
+                <div class="row" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-2"/>
+                            <div class="col-8" style="border-bottom: 1px dotted black;padding: 0px;" />
+                            <div class="col-2"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-2 text-end">
+                                (
+                            </div>
+                            <div class="col-8 text-center" style="padding: 0px;">
+                                <span t-field="doc.create_uid.display_name"/>
+                            </div>
+                            <div class="col-2">
+                                )
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                ผู้เสนอราคา
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-2 text-end">
+                                วันที่
+                            </div>
+                            <div class="col-8" style="border-bottom: 1px dotted black;padding: 0px;" />
+                            <div class="col-2"/>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="row">
+                            <div class="col-2"/>
+                            <div class="col-8" style="border-bottom: 1px dotted black;padding: 0px;" />
+                            <div class="col-2"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-2 text-end">
+                                (
+                            </div>
+                            <div class="col-8 text-center" style="border-bottom: 1px dotted black;padding: 0px;">
+                            </div>
+                            <div class="col-2">
+                                )
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                ผู้มีอำนาจลงนาม
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-2 text-end">
+                                วันที่
+                            </div>
+                            <div class="col-8" style="border-bottom: 1px dotted black;padding: 0px;" />
+                            <div class="col-2"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_quotation_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="training.quotation_template"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_quotation" model="ir.actions.report">
+        <field name="name">ใบเสนอราคา</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">training.report_quotation_template</field>
+        <field name="report_file">training.report_quotation_template</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_quotation"/>
+        <field name="print_report_name">'Quotation - %s' % (object.name)</field>
+    </record>
+</odoo>
